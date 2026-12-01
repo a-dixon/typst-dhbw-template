@@ -8,7 +8,7 @@
 	degree_3: "",
 	by: "by",
 	time_period: "Time Period",
-	student_id_course: "Student ID, Course",
+	student_id_course: "Student ID",
 	company: "Company",
 	supervisor: "Supervisor in the Company",
 	reviewer: "Reviewer",
@@ -16,23 +16,19 @@
 	declaration: (type, title) => [
 		= Author's Declaration
 
-		Hereby I solemnly declare:
+		I hereby declare that this #type, titled
 
-		+ that this #type, titled #text(style: "italic")[#title] is entirely the product of my own scholarly work, unless otherwise indicated in the text or references, or acknowledged below;
+		#align(center)[
+			#text(style: "italic")[#title]
+		]
 
-		+ I have indicated the thoughts adopted directly or indirectly from other sources at the appropriate places within the document;
-
-		+ this #type has not been submitted either in whole or part, for a degree at this or any other university or institution;
-
-		+ I have not published this #type in the past;
-
-		// + the printed version is equivalent to the submitted one.
-
-		I am aware that a dishonest declaration will entail legal consequences.
+		is my own unaided work, unless otherwise indicated in the text or references, or acknowledged below.
+		I also certify that the submitted electronic version corresponds to the printed version if this is required.
 	],
 	abstract: "Abstract",
 	contents: "Contents",
 	list_of_figures: "List of Figures",
+	list_of_listings: "List of Listings",
 	acronyms: "Acronyms",
 	bibliography: "Bibliography",
 	appendix: "Appendix",
@@ -64,22 +60,20 @@
 	declaration: (type, title) => [
 		== Erklärung
 
-		Ich erkläre hiermit ehrenwörtlich:
-		+ dass ich meine #type mit dem Thema #title ohne fremde Hilfe
-			angefertigt habe;
-		+ dass ich die Übernahme wörtlicher Zitate aus der Literatur sowie die Verwendung
-			der Gedanken anderer Autoren an den entsprechenden Stellen innerhalb der
-			Arbeit gekennzeichnet habe;
-		+ dass ich meine T1000 bei keiner anderen Prüfung vorgelegt habe;
+		Ich versichere hiermit, dass ich meine #type mit dem Thema: 
+	
+		#align(center)[
+			#text(style: "italic")[#title]
+		]
+	
+		selbstständig verfasst und keine anderen als die angegebenen Quellen und Hilfsmittel benutzt habe. Ich versichere zudem, dass die eingereichte elektronische Fassung mit der gedruckten Fassung übereinstimmt, falls diese benötigt wird.
+		#v(48pt)
 
-		Ich bin mir bewusst, dass eine falsche Erklärung rechtliche Folgen haben wird.
-
-		#title
-		// *a big & fat _TODO_!*
 	],
 	abstract: "Abstract",
 	contents: "Inhaltsverzeichnis",
 	list_of_figures: "Abbildungsverzeichnis",
+	list_of_listings: "Quellcodeverzeichnis",
 	acronyms: "Abkürzungsverzeichnis",
 	bibliography: "Literaturverzeichnis",
 	appendix: "Anhang",
@@ -124,17 +118,17 @@
 	// the type of your thesis, such as T1000, T2000, etc.
 	type: none,
 	// your degree, such as "Bachelor of Science"
-	degree: "Bachelor of Science",
+	degree: "Master of Science",
 	// your major, such as "Computer Science"
-	major: "Computer Science",
+	major: "Informatik",
 	// Change the language to `de` if desired
-	language: "en",
+	language: "de",
 
 	// Details on your university
 	university: (
-		name: "Cooperative State University Baden-Württemberg",
-		location: "Stuttgart",
-		image: "assets/dhbw.svg",
+		name: "DHBW CAS",
+		location: "Heilbronn",
+		image: "assets/dhbw_cas.svg",
 	),
 
 	// Details on your company
@@ -177,7 +171,6 @@
 	#assert.ne(author, none)
 	#assert.ne(student_id, none)
 	#assert.ne(type, none)
-	#assert.ne(course, none)
 	#assert.ne(date, none)
 	#assert.ne(supervisor, none)
 	#assert(time_period != none or (time_period_start != none and time_period == none)) // time_period_end is treated like date as a default
@@ -209,7 +202,7 @@
 	)
 
 	#set par(
-		leading: 8pt, // 1.5x line spacing
+		leading: 12pt, // 1.5x line spacing
 		justify: true,
 		linebreaks: "optimized",
 	)
@@ -490,12 +483,13 @@
 	// Format code blocks
 	#show raw.where(block: true): set align(left)
 	#show raw.where(block: true): set par(justify: false)
-	#show raw.where(block: true): set text(size: 8pt)
+	#show raw.where(block: true): set text(size: 10pt)
 	#show raw.where(block: true): set block(
 	  radius: 2pt,
 	  inset: 12pt,
 	  width: 100%,
-	  stroke: luma(128),
+		// uncomment the following for a line around the code blocks
+	  // stroke: luma(128),
 	  fill: luma(240),
 	)
 	// Set default supplement for raw / code blocks

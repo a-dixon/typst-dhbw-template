@@ -47,7 +47,9 @@ To switch between bibliography formats, change the above to the following:
     bibliography_path = "literature.bib", // or literature.yml for Hayagriva
     customized_ieee_citations = true, // default
   )
-  ```, kind: "code", supplement: "Code example",
+  ```,
+  kind: raw,
+  supplement: "Code example",
   caption: [Code example on how to use different bibliography formats with this template]
 )
 
